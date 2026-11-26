@@ -32,7 +32,8 @@ function renderHand() {
   const sanggong = game?.gameType === "sanggong";
   handEl.innerHTML = hand.map((card, index) => {
     const offset = index - (hand.length - 1) / 2;
-    const x = offset * (window.innerWidth < 640 ? 49 : 67);
+    const spread = window.innerWidth < 400 ? 40 : window.innerWidth < 640 ? 49 : 67;
+    const x = offset * spread;
     const rotation = offset * 7;
     const yOffset = Math.abs(offset) * 4;
     const zDepth = offset * 10;
